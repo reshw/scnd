@@ -1,0 +1,7 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/jh308"
+  to = "/jh308/"
+  status = 200
