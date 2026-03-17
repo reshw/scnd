@@ -3,5 +3,10 @@
 
 [[redirects]]
   from = "/jh308"
-  to = "/jh308/"
+  to = "/east.html"
+  status = 200
+
+[[redirects]]
+  from = "/jh308/"
+  to = "/east.html"
   status = 200
