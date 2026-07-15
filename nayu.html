@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nayu — navigate your way</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0c0c0e;
+            --bg2: #111114;
+            --card: #161618;
+            --text: #f0f0f2;
+            --muted: #7a7a82;
+            --muted2: #a0a0a8;
+            --accent: #2f80ed;
+            --accent-dim: rgba(47,128,237,0.1);
+            --green: #27ae60;
+            --green-dim: rgba(39,174,96,0.1);
+            --orange: #f2994a;
+            --orange-dim: rgba(242,153,74,0.1);
+            --border: rgba(255,255,255,0.07);
+            --font: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            line-height: 1.7;
+            letter-spacing: -0.02em;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(12,12,14,0.9);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2.5rem;
+        }
+
+        .nav-logo {
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.28em;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--text); }
+
+        /* LAYOUT */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 7.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .s-label {
+            font-size: 0.67rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.65rem;
+        }
+
+        .s-title {
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.9rem;
+            line-height: 1.25;
+        }
+
+        .s-sub {
+            font-size: 0.93rem;
+            color: var(--muted2);
+            line-height: 1.85;
+            max-width: 560px;
+        }
+
+        /* HERO */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding-top: 58px;
+            overflow: hidden;
+        }
+
+        .hero-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 65% 50% at 50% 40%, rgba(47,128,237,0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+            padding: 0 1rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent-dim);
+            border: 1px solid rgba(47,128,237,0.2);
+            border-radius: 20px;
+            padding: 0.32rem 1rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .hero-badge::before {
+            content: "";
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4.5vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.045em;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-title .hl { color: var(--accent); }
+
+        .hero-desc {
+            font-size: 1.02rem;
+            color: var(--muted2);
+            line-height: 1.9;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--card);
+            overflow: hidden;
+        }
+
+        .hero-stat {
+            flex: 1;
+            padding: 1.4rem 1rem;
+            text-align: center;
+            border-right: 1px solid var(--border);
+        }
+
+        .hero-stat:last-child { border-right: none; }
+
+        .hs-num {
+            display: block;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.05em;
+        }
+
+        .hs-label {
+            font-size: 0.7rem;
+            color: var(--muted);
+            margin-top: 0.15rem;
+        }
+
+        /* EDGE */
+        .edge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.1rem;
+            margin-top: 2.5rem;
+        }
+
+        .edge-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            position: relative;
+        }
+
+        .edge-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .ec-blue::before { background: var(--accent); }
+        .ec-green::before { background: var(--green); }
+        .ec-orange::before { background: var(--orange); }
+
+        .edge-icon { font-size: 1.5rem; margin-bottom: 0.9rem; display: block; }
+
+        .edge-card h3 { font-size: 0.97rem; font-weight: 700; margin-bottom: 0.45rem; }
+
+        .edge-card p { font-size: 0.83rem; color: var(--muted2); line-height: 1.75; }
+
+        .teach-exp {
+            margin-top: 1rem;
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .te-item {
+            font-size: 0.77rem;
+            color: var(--muted);
+            padding-left: 0.85rem;
+            position: relative;
+        }
+
+        .te-item::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* PHILOSOPHY */
+        .philosophy-box {
+            margin-top: 3rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 2.5rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .phi-quote {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.45;
+            color: var(--text);
+        }
+
+        .phi-quote .hl { color: var(--accent); }
+
+        .phi-body {
+            font-size: 0.88rem;
+            color: var(--muted2);
+            line-height: 1.85;
+        }
+
+        .phi-body strong { color: var(--text); }
+
+        /* CURRICULUM */
+        .curr-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .curr-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem 1.75rem;
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+            transition: border-color 0.25s;
+            position: relative;
+        }
+
+        .curr-item:hover { border-color: rgba(47,128,237,0.25); }
+
+        .curr-item.featured {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #161618, #12121a);
+            border-color: rgba(47,128,237,0.15);
+        }
+
+        .curr-num {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+            padding-top: 0.15rem;
+            flex-shrink: 0;
+            width: 22px;
+        }
+
+        .ci-body h4 { font-size: 0.93rem; font-weight: 700; margin-bottom: 0.35rem; }
+
+        .ci-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+        .ci-body strong { color: var(--muted2); }
+
+        .already-taught {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: var(--green-dim);
+            border: 1px solid rgba(39,174,96,0.2);
+            color: var(--green);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.18rem 0.55rem;
+            border-radius: 3px;
+            margin-bottom: 0.55rem;
+        }
+
+        .ci-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.6rem;
+        }
+
+        .ci-tag {
+            background: var(--accent-dim);
+            color: var(--accent);
+            font-size: 0.67rem;
+            font-weight: 600;
+            padding: 0.14rem 0.48rem;
+            border-radius: 3px;
+        }
+
+        /* PROJECTS */
+        .proj-hero {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 4rem;
+            align-items: start;
+            margin-top: 3rem;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--green-dim);
+            border: 1px solid rgba(39,174,96,0.2);
+            color: var(--green);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            padding: 0.22rem 0.65rem;
+            border-radius: 4px;
+            margin-bottom: 1.1rem;
+        }
+
+        .live-badge::before {
+            content: "";
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: var(--green);
+        }
+
+        blockquote {
+            font-size: 1rem;
+            font-weight: 500;
+            border-left: 3px solid var(--accent);
+            padding: 1rem 1.35rem;
+            margin: 1.5rem 0;
+            background: var(--accent-dim);
+            border-radius: 0 8px 8px 0;
+            color: var(--text);
+        }
+
+        .feat-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .feat-list li {
+            font-size: 0.86rem;
+            color: var(--muted2);
+            padding-left: 1.35rem;
+            position: relative;
+            line-height: 1.65;
+        }
+
+        .feat-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .feat-list li strong { color: var(--text); }
+
+        .result-box {
+            margin-top: 1.4rem;
+            background: linear-gradient(135deg, rgba(47,128,237,0.08), rgba(47,128,237,0.03));
+            border: 1px solid rgba(47,128,237,0.16);
+            border-radius: 10px;
+            padding: 1.1rem 1.4rem;
+        }
+
+        .r-label {
+            font-size: 0.63rem;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.35rem;
+        }
+
+        .result-box p { font-size: 0.85rem; color: var(--muted2); line-height: 1.7; }
+        .result-box strong { color: var(--text); }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.38rem;
+            margin-top: 1rem;
+        }
+
+        .chip {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.22rem 0.58rem;
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .proj-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .proj-img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+        }
+
+        .sidebar-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.2rem;
+        }
+
+        .sidebar-label {
+            font-size: 0.63rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.45rem;
+        }
+
+        .sidebar-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .mini-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.4rem;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .mini-card:hover {
+            border-color: rgba(47,128,237,0.2);
+            transform: translateY(-3px);
+        }
+
+        .mc-label {
+            font-size: 0.63rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.55rem;
+        }
+
+        .mini-card h4 { font-size: 0.93rem; font-weight: 700; margin-bottom: 0.45rem; }
+
+        .mini-card p { font-size: 0.81rem; color: var(--muted); line-height: 1.65; margin-bottom: 0.75rem; }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            margin-top: 3rem;
+            padding-left: 2.5rem;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 0.5rem; bottom: 0;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 3.25rem;
+        }
+
+        .tl-item:last-child { margin-bottom: 0; }
+
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            left: calc(-2.5rem - 5px);
+            top: 0.4rem;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px rgba(47,128,237,0.18);
+        }
+
+        .tl-date {
+            font-size: 0.73rem;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.3rem;
+        }
+
+        .tl-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 0.55rem;
+            line-height: 1.4;
+        }
+
+        .tl-body {
+            font-size: 0.87rem;
+            color: var(--muted2);
+            line-height: 1.85;
+        }
+
+        .tl-body strong { color: var(--text); }
+
+        /* PERSONA */
+        .persona-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.1rem;
+            margin-top: 2.5rem;
+        }
+
+        .persona-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .persona-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(47,128,237,0.2);
+        }
+
+        .p-tag {
+            display: inline-block;
+            font-size: 0.67rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 3px;
+            margin-bottom: 0.85rem;
+        }
+
+        .p-wild { background: var(--orange-dim); color: var(--orange); }
+        .p-tech { background: var(--accent-dim); color: var(--accent); }
+
+        .persona-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.2rem; }
+
+        .p-sub { font-size: 0.78rem; color: var(--accent); margin-bottom: 0.85rem; }
+
+        .persona-card p { font-size: 0.84rem; color: var(--muted2); line-height: 1.78; }
+
+        .certs {
+            margin-top: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.22rem;
+        }
+
+        .cert-item {
+            font-size: 0.77rem;
+            color: var(--muted);
+            padding-left: 0.85rem;
+            position: relative;
+        }
+
+        .cert-item::before { content: "·"; position: absolute; left: 0; color: var(--accent); }
+
+        /* MESSAGE */
+        #message { border-bottom: none; }
+
+        .msg-wrap {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 3.5rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .msg-wrap::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent) 0%, transparent 55%);
+        }
+
+        .msg-to {
+            font-size: 0.67rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.1rem;
+        }
+
+        .msg-wrap h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.75rem;
+        }
+
+        .msg-p {
+            font-size: 0.92rem;
+            color: var(--muted2);
+            line-height: 1.95;
+            max-width: 680px;
+            margin-bottom: 1.15rem;
+        }
+
+        .msg-p strong { color: var(--text); }
+
+        .honest-box {
+            margin: 2rem 0;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--orange);
+            border-radius: 0 10px 10px 0;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .honest-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 0.4rem;
+        }
+
+        .honest-box p {
+            font-size: 0.88rem;
+            color: var(--muted2);
+            line-height: 1.8;
+        }
+
+        .honest-box strong { color: var(--text); }
+
+        .proposal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .proposal-item {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.4rem;
+        }
+
+        .prop-num {
+            font-size: 0.67rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.08em;
+            margin-bottom: 0.45rem;
+        }
+
+        .proposal-item h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 0.35rem; }
+
+        .proposal-item p { font-size: 0.79rem; color: var(--muted); line-height: 1.65; }
+
+        .msg-sign {
+            margin-top: 2.25rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .sign-pill {
+            background: var(--accent-dim);
+            color: var(--accent);
+            padding: 0.42rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        footer {
+            padding: 2.25rem 2rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        /* PROJECT CATEGORIES */
+        .proj-cat-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 3rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .proj-cat-head::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .proj-cat-text {
+            font-size: 0.63rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .prod-grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .dev-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--orange-dim);
+            border: 1px solid rgba(242,153,74,0.2);
+            color: var(--orange);
+            font-size: 0.67rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.9rem;
+        }
+
+        .plan-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.67rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .edge-grid, .curr-grid, .proposal-grid, .persona-row { grid-template-columns: 1fr; }
+            .proj-hero { grid-template-columns: 1fr; gap: 2rem; }
+            .mini-grid { grid-template-columns: 1fr; }
+            .prod-grid, .prod-grid-2 { grid-template-columns: 1fr; }
+            .philosophy-box { grid-template-columns: 1fr; gap: 1.5rem; }
+            .curr-item.featured { grid-column: 1; }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links { display: none; }
+            .msg-wrap { padding: 2rem; }
+            .hero-stats { flex-direction: column; }
+            .hero-stat { border-right: none; border-bottom: 1px solid var(--border); }
+            .hero-stat:last-child { border-bottom: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a class="nav-logo" href="#hero">nayu</a>
+    <ul class="nav-links">
+        <li><a href="#edge">강점</a></li>
+        <li><a href="#philosophy">강의철학</a></li>
+        <li><a href="#curriculum">커리큘럼</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#chronicle">헤리티지</a></li>
+        <li><a href="#message">메시지</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+        <div class="hero-badge">강사 협업 제안 · 2026</div>
+        <h1 class="hero-title">
+            엑셀에서 API까지,<br>
+            <span class="hl">자동화 사고방식</span>을 가르칩니다.
+        </h1>
+        <p class="hero-desc">
+            도급순위 20위권 중견 건설사 부동산 개발 PM으로 복합개발사업 재무모델링을 구축하며 자동화 사고를 체득했고,
+            그것을 API와 AI로 확장해 현재 4개의 라이브 시스템을 사이드 프로젝트로 운영 중입니다.
+            이미 <strong>회사 후배를 대상으로 세 종류의 강의를 직접 진행</strong>했습니다.
+        </p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="hs-num">3종</span>
+                <div class="hs-label">실제 진행한 강의</div>
+            </div>
+            <div class="hero-stat">
+                <span class="hs-num">4개</span>
+                <div class="hs-label">라이브 자동화 시스템</div>
+            </div>
+            <div class="hero-stat">
+                <span class="hs-num">98%</span>
+                <div class="hs-label">플래그십 몰 임대율</div>
+            </div>
+            <div class="hero-stat">
+                <span class="hs-num">0분</span>
+                <div class="hs-label">수동 정산 시간</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDGE -->
+<section id="edge">
+    <div class="container">
+        <div class="s-label">Why Me</div>
+        <h2 class="s-title">일반 강사와 다른 세 가지</h2>
+        <p class="s-sub">기술을 아는 강사는 많습니다. 기술이 풀어야 할 현장 문제를 직접 겪고, 이미 가르쳐본 강사는 드뭅니다.</p>
+        <div class="edge-grid">
+            <div class="edge-card ec-blue">
+                <span class="edge-icon">🗺</span>
+                <h3>엑셀 자동화에서 출발한 PM의 사고</h3>
+                <p>복합개발사업 매출·비용·현금흐름 모델링을 수년간 구축하며 "변수 하나로 전체가 바뀌는 구조"를 먼저 체득했습니다. 이게 코드 자동화와 본질적으로 같은 사고방식입니다.</p>
+                <div class="teach-exp">
+                    <span class="te-item">회사 내 사업모델링 강의 (후배 양성)</span>
+                    <span class="te-item">Excel + Claude Code 융합 강의 (진행함)</span>
+                </div>
+            </div>
+            <div class="edge-card ec-green">
+                <span class="edge-icon">⚙️</span>
+                <h3>실제 가르쳐본 API 강의 경험</h3>
+                <p>공공데이터포털 API를 활용한 조회기 만들기를 실제로 강의했습니다. 비코더를 대상으로 "어떤 데이터를 원하는지 정의"에서 출발해 결과물까지 이끄는 방식으로.</p>
+                <div class="teach-exp">
+                    <span class="te-item">건축물대장 조회기 만들기 강의 (진행함)</span>
+                    <span class="te-item">공공데이터포털 API 활용 실습</span>
+                </div>
+            </div>
+            <div class="edge-card ec-orange">
+                <span class="edge-icon">🏂</span>
+                <h3>가르치는 것 자체가 DNA</h3>
+                <p>WSF/KOSF/JSBA 자격을 보유한 실제 스노보드 인스트럭터입니다. 기술 전달이 아닌, 사람이 스스로 작동하게 만드는 것이 강의의 본질임을 몸으로 압니다.</p>
+                <div class="teach-exp">
+                    <span class="te-item">스노보드 인스트럭터 (WSF/KOSF/JSBA)</span>
+                    <span class="te-item">수년간 레벨별 수강생 지도</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+    <div class="container">
+        <div class="s-label">Teaching Philosophy</div>
+        <h2 class="s-title">강의의 출발점</h2>
+        <p class="s-sub">코딩을 모른다고 자동화를 못 하는 시대는 지났습니다. 방법은 AI가 압니다. 강사가 해야 할 것은 다릅니다.</p>
+        <div class="philosophy-box">
+            <div class="phi-quote">
+                "먼저 <span class="hl">어떤 데이터를 원하는지</span> 정의하세요.<br>그 다음은 AI가 합니다."
+            </div>
+            <div class="phi-body">
+                <p style="margin-bottom: 1rem;">2021년, ChatGPT도 없던 시절에 국토교통부 API 문서를 혼자 읽어가며 건축물대장 조회기를 만들었습니다. 백엔드 지식도 없이 JavaScript로 겨우겨우. 틀리면 구글링, 또 틀리면 또 구글링. 그 고생을 몸으로 압니다.</p>
+                <p style="margin-bottom: 1rem;">그래서 지금 AI 시대에 강의하며 이렇게 말할 수 있습니다 — <strong>"제가 2021년에 혼자 몇 주 걸렸던 그 작업을, 지금 여러분은 오늘 안에 끝낼 수 있습니다."</strong> 이 말은 경험 없이는 할 수 없는 말입니다.</p>
+                <p style="margin-bottom: 1rem;">강의의 시작은 언제나 같습니다. "어떤 데이터를 원하세요?" 그 다음은 AI가 <strong>돈 주고 고용한 실무자처럼</strong> 상담하며 진행합니다. 대기질·건축물대장·부동산 시세 — 공공데이터포털에 있는 것이라면 무엇이든.</p>
+                <p>엑셀 수식 설계도, API 연동도, AI 연동도 — 결국 같은 사고입니다. <strong>변수를 정의하고, 흐름을 설계하고, 반복을 자동화하는 것.</strong></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CURRICULUM -->
+<section id="curriculum">
+    <div class="container">
+        <div class="s-label">What I Teach</div>
+        <h2 class="s-title">강의 가능한 커리큘럼</h2>
+        <p class="s-sub">★ 표시는 이미 실제로 강의한 주제입니다. 가상의 예제가 아닌 현장 케이스 스터디입니다.</p>
+        <div class="curr-grid">
+
+            <div class="curr-item featured">
+                <div class="curr-num">01</div>
+                <div class="ci-body">
+                    <div class="already-taught">★ 이미 강의함</div>
+                    <h4>복합개발사업 재무모델링 자동화 — 엑셀의 자동화 사고</h4>
+                    <p>매출계획 → 비용계획 → 현금흐름을 엑셀로 구축하는 과정에서 깨달은 것: <strong>변수 하나로 전체 모델이 바뀌는 구조 설계 = 자동화의 본질</strong>. 코드 없이 배우는 자동화적 사고방식. 사업모델링이 필요한 스타트업, 프리랜서, 소상공인에게 즉시 적용 가능. 회사 후배 양성 강의로 검증된 커리큘럼.</p>
+                    <div class="ci-tags">
+                        <span class="ci-tag">Excel 수식 설계</span>
+                        <span class="ci-tag">변수 기반 모델링</span>
+                        <span class="ci-tag">현금흐름</span>
+                        <span class="ci-tag">사업계획서</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="curr-item">
+                <div class="curr-num">02</div>
+                <div class="ci-body">
+                    <div class="already-taught">★ 이미 강의함</div>
+                    <h4>Excel + Claude Code 융합</h4>
+                    <p>재무모델링에 Claude Code를 붙여 수식 생성·오류 수정·시나리오 분석을 AI로 처리하는 실전 워크플로우. 엑셀 고수에게 AI를 도구로 붙이는 방법.</p>
+                    <div class="ci-tags">
+                        <span class="ci-tag">Claude Code</span>
+                        <span class="ci-tag">Excel AI 연동</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="curr-item">
+                <div class="curr-num">03</div>
+                <div class="ci-body">
+                    <div class="already-taught">★ 이미 강의함</div>
+                    <h4>공공 API 조회기 만들기</h4>
+                    <p>2021년 ChatGPT 이전, 국토교통부 API 문서를 직접 읽어가며 JavaScript로 건축물대장 조회기를 겨우겨우 만든 사람이 가르칩니다. <strong>그 고생을 알기 때문에, AI 시대에 "누구나 오늘 안에 만들 수 있다"고 말할 수 있습니다.</strong> 시작은 "어떤 데이터를 원하는가" — 그 다음은 AI가 합니다.</p>
+                    <div class="ci-tags">
+                        <span class="ci-tag">국토교통부 API</span>
+                        <span class="ci-tag">공공데이터포털</span>
+                        <span class="ci-tag">Claude / Gemini</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="curr-item">
+                <div class="curr-num">04</div>
+                <div class="ci-body">
+                    <h4>소상공인 예약·정산 자동화 A to Z</h4>
+                    <p>요가원 실사례: SaaS 수수료 0원으로 예약 수집 → 이메일 & 앱 푸시 자동 발송 → 정산까지. 유료 메시징 API 없이 구축한 무료 알림 체계 전 과정 공개.</p>
+                    <div class="ci-tags">
+                        <span class="ci-tag">Supabase</span>
+                        <span class="ci-tag">이메일 자동화</span>
+                        <span class="ci-tag">앱 푸시 알림</span>
+                        <span class="ci-tag">Webhook</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="curr-item">
+                <div class="curr-num">05</div>
+                <div class="ci-body">
+                    <h4>Claude / ChatGPT API 비즈니스 연동</h4>
+                    <p>챗봇 만들기가 아닙니다. 실제 업무 워크플로우에 AI를 연결하는 법 — 자동 응답, 데이터 분류, 문서 요약 파이프라인을 직접 구축한 경험으로 가르칩니다.</p>
+                    <div class="ci-tags">
+                        <span class="ci-tag">Claude API</span>
+                        <span class="ci-tag">ChatGPT API</span>
+                        <span class="ci-tag">REST</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="curr-item">
+                <div class="curr-num">06</div>
+                <div class="ci-body">
+                    <h4>Google Calendar 연동 자동화</h4>
+                    <p>Claude Code + JavaScript로 구글 캘린더를 비즈니스 일정 시스템에 연결. 예약·미팅·장비 스케줄을 자동 동기화한 실전 사례.</p>
+                    <div class="ci-tags">
+                        <span class="ci-tag">Google Calendar API</span>
+                        <span class="ci-tag">Claude Code</span>
+                        <span class="ci-tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="container">
+        <div class="s-label">Proof of Work</div>
+        <h2 class="s-title">지금도 돌아가는 시스템들</h2>
+        <p class="s-sub">강의 슬라이드 속 예제가 아닙니다. 실제 유저가 매일 쓰는 라이브 프로덕트입니다.</p>
+
+        <div class="proj-hero">
+            <div>
+                <span class="live-badge">LIVE · 매일 운영 중</span>
+                <h3 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 0.7rem;">아내의 요가원 — 회원관리 & 예약 자동화</h3>
+                <blockquote>
+                    "기존 SaaS는 비싸고, 정작 핵심인 자동 알림이 없었습니다. 맨땅에서 빌드했고, 매일 아침 실제 유저들이 접속합니다."
+                </blockquote>
+                <ul class="feat-list">
+                    <li><strong>수강권 차감 로직:</strong> 기간권·횟수권·패키지 조합 복합 로직을 DB 레벨에서 안정화</li>
+                    <li><strong>실시간 대시보드:</strong> 원장용 예약 현황·수강권 잔여·매출 정산 (Next.js)</li>
+                    <li><strong>트리거 기반 자동 알림:</strong> 예약 확정→노쇼 체크→수강권 만료→이메일 & 앱 푸시 알림 파이프라인 (유료 API 없이 무료 구축)</li>
+                    <li><strong>회원 모바일 UI:</strong> 예약·취소·수강권 조회 완결형 모바일 인터페이스</li>
+                </ul>
+                <div class="result-box">
+                    <div class="r-label">Result</div>
+                    <p>매일 밤 1~2시간 수동 예약 취합 및 카카오 수동 발송 <strong>완전 자동화. 정산 시간 0분.</strong></p>
+                </div>
+                <div class="chip-row">
+                    <span class="chip">Next.js</span>
+                    <span class="chip">Supabase</span>
+                    <span class="chip">이메일 알림</span>
+                    <span class="chip">앱 푸시</span>
+                    <span class="chip">Webhook</span>
+                    <span class="chip">Vite</span>
+                </div>
+            </div>
+            <div class="proj-sidebar">
+                <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=700&q=80" alt="요가원 관리 시스템" class="proj-img">
+                <div class="sidebar-card">
+                    <div class="sidebar-label">강의 포인트</div>
+                    <p>"왜 SaaS 안 쓰고 직접 만드나"에서 시작해 실제 구현까지 — 수강생이 자기 사업에 즉시 적용 가능한 케이스 스터디.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data & API -->
+        <div class="proj-cat-head">
+            <span class="proj-cat-text">Data & API</span>
+        </div>
+        <div class="prod-grid prod-grid-2">
+            <div class="mini-card">
+                <span class="live-badge">LIVE</span>
+                <div class="mc-label">Real Estate · Public API</div>
+                <h4>건조기 — 건축물대장 조회기</h4>
+                <p>2021년 ChatGPT 이전, 국토교통부 API 문서를 혼자 읽으며 JavaScript로 겨우겨우 만든 조회기. 주소 입력 하나로 건축물대장 핵심 정보 즉시 출력. 부동산 실무 반복 수작업 자동화.</p>
+                <div class="chip-row">
+                    <span class="chip">국토교통부 API</span>
+                    <span class="chip">JavaScript</span>
+                </div>
+            </div>
+            <div class="mini-card">
+                <span class="live-badge">LIVE</span>
+                <div class="mc-label">University · Equipment</div>
+                <h4>대학원 실험장비 관리 시스템</h4>
+                <p>전기실험장비 30개. 종이대장은 제대로 안 쓰이고, 빌려간 사람이 또 빌려주는 혼선. → 온라인 실시간 대여 현황 + 점유자 확인 + 점유 이전 시스템. "잡음이 줄었따."</p>
+                <div class="chip-row">
+                    <span class="chip">Firebase</span>
+                    <span class="chip">실시간 DB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Space & Community -->
+        <div class="proj-cat-head">
+            <span class="proj-cat-text">Space & Community</span>
+        </div>
+        <div class="prod-grid" style="grid-template-columns: 1fr;">
+            <div class="mini-card">
+                <span class="live-badge">LIVE · v1 → v2 → 슈퍼앱으로 진화 중</span>
+                <div class="mc-label">Ski · Community · Multi-tenant</div>
+                <h4>시즌방 슈퍼앱</h4>
+                <p>10평 공간에 10명. 누가 언제 오는지 모르고, 게스트 1인 3만원인데 빈날엔 최대한 모집해야 하고, 멤버가 올 때 붐벼선 안 됨. 멘붕에서 시작한 시스템.</p>
+                <p style="margin-top: 0.6rem; font-size: 0.8rem; color: var(--muted);">v1 Google Calendar로 출석 예고 → v2 Firebase로 직접 기록 + 커뮤니티(칭찬, 생활비 정산) → 멀티테넌트로 다른 시즌방에도 확장. 겨울 동호회 계모임 슈퍼앱.</p>
+                <div class="chip-row">
+                    <span class="chip">Google Calendar</span>
+                    <span class="chip">Firebase</span>
+                    <span class="chip">멀티테넌트</span>
+                    <span class="chip">커뮤니티</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sports & Club -->
+        <div class="proj-cat-head">
+            <span class="proj-cat-text">Sports & Club</span>
+        </div>
+        <div class="prod-grid prod-grid-2">
+            <div class="mini-card">
+                <span class="live-badge">LIVE · 200명 동호회 운영 중</span>
+                <div class="mc-label">Fitness · Community</div>
+                <h4>Cardio — 운동기록 & 리더보드 앱</h4>
+                <p>매일 카톡방에 올라오는 "양석환/러닝/10km"를 방장이 엑셀로 합산하고 있었다. 2026년에. → 기록 제출·자동 집계·리더보드를 앱으로. 니즈 생기면 10분 내 반영.</p>
+                <div class="chip-row">
+                    <span class="chip">Next.js</span>
+                    <span class="chip">Supabase</span>
+                    <span class="chip">Vercel</span>
+                </div>
+            </div>
+            <div class="mini-card">
+                <span class="live-badge">LIVE · 사내 동호회도 운영 중</span>
+                <div class="mc-label">In-house Club</div>
+                <h4>Cardio (사내 버전)</h4>
+                <p>지금 다니는 회사 내 운동 동호회도 같은 툴로 운영 중. 외부 동호회와 사내 동호회, 동일 플랫폼으로 멀티 운영.</p>
+                <div class="chip-row">
+                    <span class="chip">Next.js</span>
+                    <span class="chip">Supabase</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Infrastructure -->
+        <div class="proj-cat-head">
+            <span class="proj-cat-text">Infrastructure</span>
+        </div>
+        <div class="prod-grid prod-grid-2">
+            <div class="mini-card">
+                <span class="dev-badge">🔧 개발 중</span>
+                <div class="mc-label">Mail · Groupware</div>
+                <h4>메일 백업 + 도메인 그룹웨어</h4>
+                <p>Outlook PST 너무 무겁고 귀찮음. 회사 메일함 2GB 한계. → Firebase + Cloudflare R2로 백업. 발송은 Resend. SMTP/IMAP까지 붙으면 도메인별 웹 그룹웨어로.</p>
+                <p style="margin-top: 0.6rem; font-size: 0.78rem; color: var(--muted);">두 개 앱 구조: ① 메일 서버 → DB 백업 앱 ② DB → 웹 뷰어 앱</p>
+                <div class="chip-row">
+                    <span class="chip">Firebase</span>
+                    <span class="chip">Cloudflare R2</span>
+                    <span class="chip">Resend</span>
+                    <span class="chip">SMTP/IMAP</span>
+                </div>
+            </div>
+            <div class="mini-card">
+                <span class="dev-badge">🔧 개발 중</span>
+                <div class="mc-label">Business · ERP</div>
+                <h4>DB 기반 멀티 사업체 ERP</h4>
+                <p>요가원, 신문사, 평생교육원 등 사업자와 운영 계좌를 분리 관리하고 싶음. 소규모 멀티 사업체를 위한 맞춤형 ERP 개발 중.</p>
+                <div class="chip-row">
+                    <span class="chip">DB 기반</span>
+                    <span class="chip">멀티 사업자</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content & Business -->
+        <div class="proj-cat-head">
+            <span class="proj-cat-text">Content & Business</span>
+        </div>
+        <div class="prod-grid">
+            <div class="mini-card">
+                <span class="live-badge">LIVE · 2018~현재</span>
+                <div class="mc-label">Newsletter · Media</div>
+                <h4>뉴스레터 시스템</h4>
+                <p>2018~2023년 사내 "리테일 뉴스" 운영 (주간 큐레이션 사내 발송). 이 콘텐츠가 아까워 외부 사이트 개설 — 헤드라인 + 1줄 요약 + 링크. 아내의 요가 뉴스로 멀티플랫폼화. 스티비 없이 자체 발송.</p>
+                <div class="chip-row">
+                    <span class="chip">자체 개발</span>
+                    <span class="chip">멀티플랫폼</span>
+                </div>
+            </div>
+            <div class="mini-card">
+                <span class="live-badge">LIVE</span>
+                <div class="mc-label">Media · Family</div>
+                <h4>신문사 홈페이지</h4>
+                <p>평생교육사 자격 + 신문사업자 등록. 가족 객원기자 체제로 소규모 기사 발행. Oracle Cloud 무료 티어 + WordPress로 운영비 0원.</p>
+                <div class="chip-row">
+                    <span class="chip">WordPress</span>
+                    <span class="chip">Oracle Cloud</span>
+                </div>
+            </div>
+            <div class="mini-card">
+                <span class="plan-badge">📋 준비 중</span>
+                <div class="mc-label">Education · License</div>
+                <h4>평생교육원 개설</h4>
+                <p>평생교육사 자격 보유 + 면세사업자. 스노보드 지도자 과정, AI 교수자 양성 과정, 요가 지도자 과정 개설 준비 중. 요가·스노보드 사업을 제도권 교육으로 확장.</p>
+                <div class="chip-row">
+                    <span class="chip">평생교육사</span>
+                    <span class="chip">면세사업자</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CHRONICLE -->
+<section id="chronicle">
+    <div class="container">
+        <div class="s-label">Heritage</div>
+        <h2 class="s-title">오프라인 현장에서 시작한 궤적</h2>
+        <p class="s-sub">자동화 강사의 신뢰는 기술 스펙이 아니라, 그 기술이 풀어야 했던 현장 경험에서 옵니다.</p>
+        <div class="timeline">
+            <div class="tl-item">
+                <div class="tl-date">2016 — 2017</div>
+                <div class="tl-title">플랫폼 권력의 목격 — 도쿄 워킹홀리데이</div>
+                <p class="tl-body">
+                    SNS 분석 툴 글로벌 현지화 총괄 + 네이버 직구 플랫폼 직접 운영. 인스타그램 '홍보하기' 하나로 시장이 뒤집히는 걸 목격하며 <strong>플랫폼에 종속되지 않는 자체 시스템의 절실함</strong>을 처음 체득했습니다.
+                </p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-date">2018 — 2021</div>
+                <div class="tl-title">중견 건설사 공채 입사 (도급순위 20위권) — 2만 평 플래그십 몰, 임대율 98%</div>
+                <p class="tl-body">
+                    복합리테일 플래그십 스토어 핵심 실무 담당. <strong>100건 이상 임대계약 직접 체결</strong>, 36개월 만에 <strong>임대율 98%</strong> 달성. 새벽 2시까지 "장사 안돼 죽겠다"는 소상공인의 전화를 받으며 오프라인 현장 생존 생태계를 몸으로 이해했습니다.
+                </p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-date">2022 — 현재</div>
+                <div class="tl-title">사이드 프로젝트 테크 메이커 — 건설사 PM 재직 중 병행</div>
+                <p class="tl-body">
+                    서울중부기술교육원 9개월 집중 + opentutorials로 SQL/DB 독학. 복합개발사업 재무모델링 엑셀 자동화 → API 연동 → AI 결합까지 확장. 후배 강의 3종 진행, 라이브 시스템 4개 운영 중. <strong>건설사 PM으로 재직하면서 쌓은 사이드 프로젝트</strong> 전부입니다. 전업이 아닌 현장 실무자의 시선으로 만든 것들입니다.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PERSONA -->
+<section id="persona">
+    <div class="container">
+        <div class="s-label">Identity</div>
+        <h2 class="s-title">두 개의 엔진</h2>
+        <div class="persona-row">
+            <div class="persona-card">
+                <span class="p-tag p-wild">Wild Nature</span>
+                <h3>양스카이</h3>
+                <div class="p-sub">심박수 180의 정통 스포츠맨</div>
+                <p>슬로프를 가르는 공인 인스트럭터이자 마라토너. cadence 180, Zone 2 훈련을 데이터 기반으로 쌓고, 그 과정에서 필요한 러닝 크루 리더보드 앱을 직접 코딩합니다. 가르치는 것 자체가 본능입니다.</p>
+                <div class="certs">
+                    <span class="cert-item">WSF/KOSF 스노보드 인스트럭터</span>
+                    <span class="cert-item">KSIA Level 1</span>
+                    <span class="cert-item">JSBA 1st Class Rider</span>
+                </div>
+            </div>
+            <div class="persona-card">
+                <span class="p-tag p-tech">Logical Tech</span>
+                <h3>나유 · nayu</h3>
+                <div class="p-sub">Navigate Your Way</div>
+                <p>유연함(柔)과 엮어내는 힘(維). 엑셀 수식 설계에서 시작해 API, AI로 확장한 자동화 사고의 실천자. 오프라인 현장의 문제를 코드로 재정의하며, 비즈니스 언어와 기술 언어 사이를 자유롭게 넘나드는 포지션을 가집니다.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MESSAGE -->
+<section id="message">
+    <div class="container">
+        <div class="msg-wrap">
+            <div class="msg-to">Collaboration Proposal</div>
+            <h3>To. 윤자동님</h3>
+
+            <p class="msg-p">
+                스레드를 통해 알게 됐습니다. 토스에서의 제품 감각과 지금의 자동화 강의 사업을 연결한 방식이 인상적이었습니다. 윤자동님이 풀고 싶으신 것이 "자동화 기술 교육"이 아니라 <strong>현장에서 실제로 작동하는 자동화를 사람들이 스스로 구현하게 만드는 것</strong>임을 느꼈습니다.
+            </p>
+
+            <div class="honest-box">
+                <div class="honest-label">솔직하게 말씀드리겠습니다</div>
+                <p>저는 <strong>가르칠 거리가 있고, 이미 가르쳐봤습니다.</strong> 엑셀 재무모델링, Excel+Claude Code, 공공 API 조회기 — 세 종류의 강의를 실제로 진행했습니다. 그런데 <strong>이것을 어떻게 수익화하는지는 모릅니다.</strong> 윤자동님이 그 과정을 직접 설계하고 운영 중이신 분이라는 것을 알고 있습니다. 제가 가진 케이스와 역량이 윤자동님의 사업에 실제 가치가 있는지 — 그것을 함께 확인하고 싶습니다.</p>
+            </div>
+
+            <p class="msg-p">
+                오프라인 부동산/리테일 현장을 겪고, 엑셀 자동화로 시작해 API·AI까지 확장한 강사는 시중에 많지 않습니다. 특히 <strong>비코더에게 "어떤 데이터를 원하는지 정의하는 것에서 출발"하는 강의 방식</strong>은 윤자동님의 커리큘럼과 결이 맞을 수 있다고 생각합니다.
+            </p>
+
+            <div class="proposal-grid">
+                <div class="proposal-item">
+                    <div class="prop-num">OPTION 01</div>
+                    <h4>케이스 스터디 강사</h4>
+                    <p>제가 직접 구축한 시스템들을 실전 케이스로 단발 또는 시리즈 강의. 커리큘럼 핏 먼저 확인하는 방식.</p>
+                </div>
+                <div class="proposal-item">
+                    <div class="prop-num">OPTION 02</div>
+                    <h4>콘텐츠 협업</h4>
+                    <p>오프라인 소상공인 자동화 케이스를 함께 콘텐츠로 제작. 공동 제작 또는 인터뷰 형식으로 사례 풀 확장.</p>
+                </div>
+                <div class="proposal-item">
+                    <div class="prop-num">OPTION 03</div>
+                    <h4>장기 파트너십</h4>
+                    <p>사업 방향과 맞는다면 이직 포함한 장기 협업 가능성도 열려 있습니다. 먼저 단기로 핏을 보고 싶습니다.</p>
+                </div>
+            </div>
+
+            <div class="msg-sign">
+                <span class="sign-pill">nayu : navigate your way</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 nayu · scnd.kr</p>
+</footer>
+
+</body>
+</html>

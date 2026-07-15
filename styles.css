@@ -174,6 +174,151 @@ p {
   background: rgba(0, 0, 0, 0.35);
 }
 
+.section-lead {
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.section-note {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.pricing-card {
+  gap: 0.5rem;
+}
+
+.price-tag {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+}
+
+.price-sub {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.feature-list li {
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.feature-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.flow-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  counter-reset: none;
+}
+
+.flow-steps li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.flow-num {
+  flex-shrink: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.flow-steps strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.flow-steps p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 560px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  font: inherit;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.form-row input::placeholder,
+.form-row textarea::placeholder {
+  color: rgba(247, 247, 247, 0.4);
+}
+
+.form-row select {
+  appearance: none;
+}
+
+.hidden-field {
+  position: absolute;
+  left: -9999px;
+}
+
+.submit-button {
+  border: none;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.form-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
 @media (max-width: 720px) {
   .nav {
     display: none;

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nayu → 윤자동님께</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0d10;
+            --card: #18181f;
+            --text: #ededf0;
+            --muted: #808090;
+            --muted2: #a8a8b8;
+            --accent: #4a90d9;
+            --accent-dim: rgba(74,144,217,0.1);
+            --warm: #e8a87c;
+            --warm-dim: rgba(232,168,124,0.1);
+            --green: #5cb85c;
+            --green-dim: rgba(92,184,92,0.1);
+            --border: rgba(255,255,255,0.07);
+            --font: 'Pretendard', -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            line-height: 1.75;
+            letter-spacing: -0.015em;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+        }
+
+        .letter {
+            max-width: 680px;
+            width: 100%;
+        }
+
+        /* 헤더 */
+        .letter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 4rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .letter-from {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            color: var(--muted);
+        }
+
+        .letter-from strong {
+            color: var(--text);
+            letter-spacing: 0.3em;
+        }
+
+        .letter-date {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        /* TO */
+        .letter-to {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+
+        .letter-title {
+            font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.25;
+            margin-bottom: 2.5rem;
+        }
+
+        /* PROSE */
+        .p {
+            font-size: 0.97rem;
+            color: var(--muted2);
+            line-height: 1.95;
+            margin-bottom: 1.35rem;
+        }
+
+        .p:last-of-type { margin-bottom: 0; }
+        .p strong { color: var(--text); font-weight: 600; }
+
+        /* ABOUT ME — 한줄 명함 */
+        .id-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem 1.75rem;
+            margin: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .id-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .id-line {
+            font-size: 0.88rem;
+            color: var(--muted2);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .id-line::before {
+            content: "·";
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 0.05rem;
+        }
+
+        .id-line strong { color: var(--text); }
+
+        /* 솔직한 박스 */
+        .honest {
+            background: rgba(232,168,124,0.06);
+            border-left: 3px solid var(--warm);
+            border-radius: 0 10px 10px 0;
+            padding: 1.25rem 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .honest-label {
+            font-size: 0.63rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--warm);
+            margin-bottom: 0.4rem;
+        }
+
+        .honest p {
+            font-size: 0.9rem;
+            color: var(--muted2);
+            line-height: 1.85;
+        }
+
+        .honest strong { color: var(--text); }
+
+        /* 옵션 */
+        .options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.85rem;
+            margin: 2rem 0;
+        }
+
+        .opt {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+
+        .opt-num {
+            font-size: 0.63rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.08em;
+            margin-bottom: 0.4rem;
+        }
+
+        .opt h4 {
+            font-size: 0.87rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .opt p {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* 포트폴리오 링크 */
+        .portfolio-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent-dim);
+            border: 1px solid rgba(74,144,217,0.2);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .portfolio-link:hover {
+            background: rgba(74,144,217,0.15);
+        }
+
+        .portfolio-link::after { content: " →"; }
+
+        /* 사인 */
+        .sign {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sign-pill {
+            background: var(--accent-dim);
+            color: var(--accent);
+            padding: 0.4rem 1.1rem;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .sign-name {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        .sign-name strong {
+            display: block;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 560px) {
+            .options { grid-template-columns: 1fr; }
+            .sign { flex-direction: column; gap: 1rem; align-items: flex-start; }
+            .letter-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="letter">
+
+    <div class="letter-header">
+        <div class="letter-from">from. <strong>nayu</strong></div>
+        <div class="letter-date">2026. 06</div>
+    </div>
+
+    <div class="letter-to">To. 윤자동님께</div>
+    <h1 class="letter-title">강사 협업을 제안드립니다.<br>그 전에, 저를 먼저 소개할게요.</h1>
+
+    <div class="id-card">
+        <div class="id-label">나는 이런 사람입니다</div>
+        <div class="id-line"><strong>직업:</strong> 도급순위 20위권 중견 건설사 부동산 개발 PM (재직 중)</div>
+        <div class="id-line"><strong>사이드:</strong> JavaScript로 직접 만든 자동화 시스템 4개 이상 운영 중</div>
+        <div class="id-line"><strong>강의:</strong> 사업모델링, Excel+Claude Code, 공공 API 조회기 — 회사 후배 대상으로 직접 진행</div>
+        <div class="id-line"><strong>기타:</strong> WSF/KOSF/JSBA 스노보드 인스트럭터, 평생교육사</div>
+    </div>
+
+    <p class="p">
+        스레드를 통해 최근 알게 됐습니다. 길게 읽었습니다.
+    </p>
+
+    <p class="p">
+        저는 가르치기 전문가라고 먼저 말씀드리고 싶지 않습니다. 주변 사람들이 불편한 게 보여서 시스템을 만들기 시작했고, 그 경험을 공유하다 보니 강의가 됐고, 재밌어서 더 하고 싶어진 사람입니다. <strong>그 순서가 솔직합니다.</strong>
+    </p>
+
+    <p class="p">
+        2021년, ChatGPT도 없던 시절에 국토교통부 API 문서를 혼자 읽어가며 건축물대장 조회기를 JavaScript로 겨우겨우 만들었습니다. 지금 그 내용을 강의하면서 이렇게 말할 수 있습니다 — <strong>"제가 2021년에 몇 주 걸린 걸, 지금 여러분은 오늘 안에 끝낼 수 있습니다."</strong> 이 말은 그 고생을 한 사람만 할 수 있는 말입니다.
+    </p>
+
+    <div class="honest">
+        <div class="honest-label">솔직하게</div>
+        <p>저는 <strong>수익화를 모릅니다.</strong> 가르칠 거리는 있고, 가르쳐본 경험도 있는데, 이걸 어떻게 사업으로 만드는지는 아직 모릅니다. 윤자동님이 그 과정을 직접 설계하고 운영 중이신 분이라는 걸 알고 있습니다.<br><br>
+        제가 가진 케이스와 마음이 윤자동님의 사업에 실제 가치가 있는지 — 그걸 먼저 확인하고 싶습니다.</p>
+    </div>
+
+    <p class="p">
+        오프라인 현장(부동산/리테일)을 알고, 엑셀 자동화에서 시작해 API와 AI로 확장해온 사람이 가르치는 강의는 — 아마 맥락이 좀 다를 수 있습니다. 그게 도움이 된다면 기여하고 싶습니다.
+    </p>
+
+    <div class="options">
+        <div class="opt">
+            <div class="opt-num">01</div>
+            <h4>케이스 강의</h4>
+            <p>제 시스템들을 실전 케이스로 단발 또는 시리즈 강의. 핏 먼저 확인.</p>
+        </div>
+        <div class="opt">
+            <div class="opt-num">02</div>
+            <h4>콘텐츠 협업</h4>
+            <p>오프라인 자동화 케이스를 함께 콘텐츠로. 공동 제작 또는 인터뷰.</p>
+        </div>
+        <div class="opt">
+            <div class="opt-num">03</div>
+            <h4>장기 파트너십</h4>
+            <p>방향이 맞는다면 이직 포함한 장기 협업도 열려 있습니다.</p>
+        </div>
+    </div>
+
+    <p class="p" style="color: var(--muted); font-size: 0.88rem;">
+        더 보고 싶으시다면:
+    </p>
+    <a class="portfolio-link" href="/nayu.html">포트폴리오 전체 보기</a>
+
+    <div class="sign">
+        <span class="sign-pill">nayu : navigate your way</span>
+        <div class="sign-name">
+            <strong>나유 (양석환)</strong>
+            scnd.kr
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
