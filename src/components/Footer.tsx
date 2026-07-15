@@ -10,7 +10,7 @@ export default function Footer() {
           이메일:{" "}
           <a href="mailto:sky@scnd.kr">sky@scnd.kr</a>
         </p>
-        <p>© 2026 scnd.kr. 반복 업무 자동화 컨설팅.</p>
+        <p>© 2026 scnd.kr. 반복 업무를 줄이는 자동화.</p>
       </div>
     </footer>
   );

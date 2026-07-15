@@ -9,7 +9,8 @@ export default function ThanksPage() {
       <main>
         <section className="hero">
           <div className="container hero-inner">
-            <h1>상담 신청이 접수됐습니다</h1>
+            <p className="eyebrow">Inquiry received</p>
+            <h1>상담이 접수됐습니다.</h1>
             <p>
               남겨주신 연락처로 1~2일 내 카카오톡 또는 문자로 연락드릴게요.
               <br />

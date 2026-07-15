@@ -8,10 +8,11 @@ export default function Header() {
           scnd.kr
         </Link>
         <nav className="nav">
-          <Link href="/#about">About</Link>
-          <Link href="/#apps">Apps</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/services#inquiry">상담 신청</Link>
+          <Link href="/#about">문제</Link>
+          <Link href="/#apps">상품</Link>
+          <Link href="/#map">사이트맵</Link>
+          <Link href="/services">자세히 보기</Link>
+          <Link href="/services#inquiry">상담</Link>
           <Link href="/jh308">Tour</Link>
         </nav>
       </div>

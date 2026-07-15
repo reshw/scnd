@@ -3,9 +3,9 @@ import "./globals.css";
 import KakaoChatButton from "@/components/KakaoChatButton";
 
 export const metadata: Metadata = {
-  title: "scnd.kr — Scene Design Studio",
+  title: "scnd.kr",
   description:
-    "앱 개발부터 고객경험 설계, 반복 업무 자동화 컨설팅까지. 디지털과 오프라인을 연결하는 씬 디자인을 만듭니다.",
+    "올해 Claude를 도입해 반복 업무를 줄이는 자동화 스튜디오. 회의, 예약, 정산, 알림, 리포트를 작게 바꿉니다.",
 };
 
 export default function RootLayout({
