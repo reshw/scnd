@@ -17,6 +17,37 @@ function getTransport() {
   return transporter;
 }
 
+export async function sendContactNotice(params: {
+  type: string;
+  title: string;
+  message: string;
+}): Promise<{ ok: boolean; error?: string }> {
+  if (!SMTP_USER || !SMTP_PASS) {
+    return { ok: false, error: "NAVER_SMTP_USER/PASS 미설정" };
+  }
+
+  try {
+    await getTransport().sendMail({
+      from: `"scnd.kr Contact" <${SMTP_USER}>`,
+      to: "sky@scnd.kr",
+      subject: `[scnd.kr 문의] (${params.type}) ${params.title}`,
+      text: [
+        "새 문의가 접수됐습니다.",
+        "",
+        `유형: ${params.type}`,
+        `제목: ${params.title}`,
+        "",
+        "내용:",
+        params.message,
+      ].join("\n"),
+    });
+    return { ok: true };
+  } catch (e) {
+    console.error("[EMAIL] 문의 알림 발송 실패:", e);
+    return { ok: false, error: e instanceof Error ? e.message : "발송 실패" };
+  }
+}
+
 export async function sendInquiryNotice(params: {
   name: string;
   phone: string;

@@ -14,6 +14,7 @@ export default function Header() {
           <Link href="/services">자세히 보기</Link>
           <Link href="/services#inquiry">상담</Link>
           <Link href="/jh308">Tour</Link>
+          <Link href="/connect">Contact</Link>
         </nav>
       </div>
     </header>
